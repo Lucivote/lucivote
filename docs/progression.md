@@ -14,8 +14,8 @@ Un niveau n'est validé que par une **preuve** : lien vers une PR, un ADR, un ex
 
 | Domaine | Compétence | Niveau | Preuve | Dernière mise à jour |
 |---|---|---|---|---|
-| Git / GitHub | Organisation, rulesets, protection de branche | 1 | | 2026-12-13 |
-| Git / GitHub | Commits signés SSH | 0 | | 2026-12-13 |
+| Git / GitHub | Organisation, rulesets, protection de branche | 2 | Ruleset `protect-main` (id 29428005) fait seul avec la doc | 2026-12-13 |
+| Git / GitHub | Commits signés SSH | 1 | Config faite par Claude ; diagnostic et concepts vus en séance | 2026-12-13 |
 | Réseau | DNS | ? | | |
 | Réseau | TCP/IP, routage, NAT | ? | | |
 | Réseau | HTTP, TLS, certificats | ? | | |
@@ -49,3 +49,13 @@ Les `?` sont à évaluer lors d'une première séance d'assessment.
 - Réalisé : organisation `lucivote`, repo `lucivote`, licence AGPL-3.0 (fichier LICENSE initialement vide, recréé depuis le modèle), transfert du repo depuis le compte personnel vers l'organisation.
 - En cours : ruleset `protect-main`, clés SSH d'authentification et de signature.
 - Prochaine séance : arborescence du monorepo, puis méthodologie du questionnaire.
+
+### 2026-12-13 — Signature SSH des commits
+- Constat : les commits locaux étaient déjà signés ; le `N` de `git log %G?` venait de l'absence de `gpg.ssh.allowedSignersFile` (échec de *vérification*, pas de *signature*).
+- Vu en mode mentor : signer ≠ vérifier ; authentification (qui pousse) ≠ signature (qui est l'auteur) ; niveaux de config Git et `--show-origin` ; `man` sous PowerShell = alias de `Get-Help` ; deux OpenSSH sur la machine (Git pour Windows et Windows), chacun avec son agent.
+- Réalisé par Paul : service Windows `ssh-agent` en démarrage automatique, clé chargée dans l'agent. Ruleset `protect-main` déjà actif (suppression, force-push, PR obligatoire, signatures obligatoires).
+- Réalisé par Claude (à la demande de Paul, faute de temps) : `core.sshCommand` et `gpg.ssh.program` vers l'OpenSSH de Windows, fichier `~/.ssh/allowed_signers` (namespace `git`), config globale.
+- Vérifié : signature et push sans passphrase, `G` en local, « Verified » sur GitHub.
+- Choix assumé : une seule clé ed25519 (avec passphrase) pour l'authentification et la signature. À reconsidérer si la clé doit aller sur une autre machine.
+- Questions ouvertes : *rebase and merge* compatible avec les signatures obligatoires ? Paul est-il dans la bypass list du ruleset ?
+- Prochaine séance : 2FA obligatoire dans l'organisation, arborescence du monorepo, puis méthodologie du questionnaire.

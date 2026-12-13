@@ -25,8 +25,9 @@ Budget : ~8 h par semaine planifiées, soit ~110 h d'ici le lancement.
 
 ### Phase 0 — Cadrage (mi-décembre → début janvier, rythme réduit pendant les fêtes)
 - [x] Organisation GitHub `lucivote` et repo `lucivote`, licence AGPL-3.0
-- [ ] Ruleset de protection de `main`, 2FA obligatoire dans l'organisation
-- [ ] Commits signés en SSH opérationnels
+- [x] Ruleset de protection de `main`
+- [ ] 2FA obligatoire dans l'organisation
+- [x] Commits signés en SSH opérationnels
 - [ ] Arborescence du monorepo
 - [ ] Méthodologie du questionnaire : thèmes, format des questions, formule de proximité
 - [ ] Diagramme C4 de contexte
