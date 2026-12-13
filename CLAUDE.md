@@ -53,7 +53,7 @@ S'applique aux domaines cibles : réseau, Azure, Terraform, Kubernetes, CI/CD, s
 
 - Vérifier la **documentation officielle** avant toute commande, configuration ou version sensible (Azure, Terraform, Kubernetes, GitHub Actions).
 - Toute décision structurante fait l'objet d'un **ADR** dans `docs/adr/` (modèle : `docs/adr/0000-modele.md`).
-- Git : `main` protégée, tout passe par une branche et une PR. Commits signés (SSH). Messages au format Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`…).
+- Git : `main` protégée, tout passe par une branche et une PR. Commits signés (SSH). Messages au format Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`…), rédigés **en anglais**.
 - Aucun secret dans le repo. Authentification GitHub → Azure en **OIDC**. Secrets applicatifs dans Key Vault.
 - Infrastructure uniquement en **Terraform**, jamais de création manuelle durable dans le portail Azure.
 - Budget et alertes de coût Azure en place avant la première ressource payante. Détruire ce qui ne sert pas.
